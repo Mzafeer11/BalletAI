@@ -1,0 +1,106 @@
+# ============================================
+# Training Configuration
+# ============================================
+
+# Training stages
+training:
+  # Stage 2: Self-supervised pretraining on AIST++
+  stage2_pretrain:
+    enabled: true
+    dataset: "aist"
+    task: "masked_joint_prediction"
+    mask_ratio: 0.15  # Fraction of joints to mask
+    epochs: 50
+    batch_size: 32
+    learning_rate: 1e-4
+    weight_decay: 1e-5
+    
+  # Stage 3: Ballet fine-tuning
+  stage3_finetune:
+    enabled: true
+    datasets: ["finedance", "imperial"]  # Combined
+    task: "reconstruction"
+    epochs: 100
+    batch_size: 32
+    learning_rate: 5e-5
+    weight_decay: 1e-5
+    
+  # Stage 4: Analysis heads training
+  stage4_heads:
+    enabled: true
+    datasets: ["combined"]
+    epochs: 50
+    batch_size: 32
+    learning_rate: 1e-4
+
+# Optimizer
+optimizer:
+  type: "adam"
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 1e-8
+
+# Learning rate scheduler
+scheduler:
+  type: "cosine"  # cosine, step, exponential
+  warmup_epochs: 5
+  min_lr: 1e-6
+
+# Loss weights
+loss:
+  reconstruction: 1.0
+  quality: 0.5
+  deviation: 0.5
+  pose: 0.3
+
+# Regularization
+regularization:
+  dropout: 0.1
+  label_smoothing: 0.1
+
+# Data augmentation (during training)
+augmentation:
+  enabled: true
+  random_rotation:
+    enabled: true
+    range: 15  # degrees
+  random_scale:
+    enabled: true
+    range: [0.9, 1.1]
+  temporal_crop:
+    enabled: true
+    min_ratio: 0.8
+  mirror:
+    enabled: true
+    probability: 0.5
+  noise:
+    enabled: true
+    std: 0.01
+
+# Checkpointing
+checkpoint:
+  save_dir: "checkpoints"
+  save_frequency: 10  # Save every N epochs
+  keep_last: 5  # Keep last N checkpoints
+  save_best: true
+  monitor: "val_loss"
+  mode: "min"
+
+# Logging
+logging:
+  tensorboard: true
+  log_dir: "logs/tensorboard"
+  log_frequency: 100  # Log every N steps
+  
+# Early stopping
+early_stopping:
+  enabled: true
+  patience: 20
+  min_delta: 1e-4
+
+# Hardware
+hardware:
+  mixed_precision: true  # Use float16 for faster training
+  xla: false  # XLA compilation (experimental)

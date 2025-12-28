@@ -1,0 +1,106 @@
+# ============================================
+# Feedback Generation Configuration
+# ============================================
+
+# LLM settings
+llm:
+  enabled: true
+  provider: "openai"  # openai, anthropic, local
+  model: "gpt-4o-mini"
+  temperature: 0.7
+  max_tokens: 300
+  
+  # API settings (use environment variables for keys)
+  api_key_env: "OPENAI_API_KEY"
+  
+  # Fallback to templates if LLM fails
+  fallback_to_templates: true
+
+# Template-based feedback
+templates:
+  # Angle corrections
+  angle_high: "Raise your {joint} approximately {magnitude:.0f}° higher"
+  angle_low: "Lower your {joint} approximately {magnitude:.0f}°"
+  
+  # Position corrections
+  position_forward: "Move your {joint} forward by about {distance:.1f}cm"
+  position_backward: "Move your {joint} backward by about {distance:.1f}cm"
+  position_left: "Move your {joint} to the left by about {distance:.1f}cm"
+  position_right: "Move your {joint} to the right by about {distance:.1f}cm"
+  position_up: "Raise your {joint} by about {distance:.1f}cm"
+  position_down: "Lower your {joint} by about {distance:.1f}cm"
+  
+  # Quality feedback
+  smoothness_good: "Your movement flow is excellent!"
+  smoothness_needs_work: "Try to make your transitions smoother between positions"
+  balance_good: "Great balance throughout the movement!"
+  balance_needs_work: "Focus on maintaining your center of gravity"
+  symmetry_good: "Beautiful symmetry in your poses!"
+  symmetry_needs_work: "Pay attention to matching both sides of your body"
+
+# Joint name mapping (for natural language)
+joint_names:
+  0: "hips"
+  1: "lower back"
+  2: "mid back"
+  3: "upper back"
+  4: "neck"
+  5: "head"
+  6: "left shoulder"
+  7: "left elbow"
+  8: "left wrist"
+  9: "left hand"
+  10: "right shoulder"
+  11: "right elbow"
+  12: "right wrist"
+  13: "right hand"
+  14: "left hip"
+  15: "left knee"
+  16: "left ankle"
+  17: "left foot"
+  18: "right hip"
+  19: "right knee"
+  20: "right ankle"
+  21: "right foot"
+  22: "left collar"
+  23: "right collar"
+  24: "nose"
+
+# Ballet-specific terminology
+ballet_terms:
+  left_arm: "left arm (port de bras)"
+  right_arm: "right arm (port de bras)"
+  left_leg: "left leg"
+  right_leg: "right leg"
+  spine: "spine (alignment)"
+  head: "head (épaulement)"
+
+# Thresholds for significant deviations
+thresholds:
+  angle_significant: 10.0  # degrees
+  position_significant: 5.0  # cm
+  quality_low: 5.0  # Score below this is "needs work"
+  quality_high: 7.5  # Score above this is "good"
+
+# LLM prompt template
+llm_prompt: |
+  You are a professional ballet instructor providing feedback to a student.
+  
+  Quality Scores (out of 10):
+  - Smoothness: {smoothness:.1f}
+  - Balance: {balance:.1f}
+  - Symmetry: {symmetry:.1f}
+  
+  Corrections needed:
+  {corrections}
+  
+  Please provide encouraging, constructive feedback using proper ballet terminology.
+  Keep the response concise (2-3 sentences max).
+  Focus on the most important corrections first.
+
+# Output format
+output:
+  include_scores: true
+  include_corrections: true
+  include_encouragement: true
+  max_corrections: 3  # Limit corrections to avoid overwhelming

@@ -1,0 +1,127 @@
+{
+  "0": {
+    "name": "pelvis",
+    "parent": null,
+    "ballet_importance": 3
+  },
+  "1": {
+    "name": "spine_lower",
+    "parent": 0,
+    "ballet_importance": 2
+  },
+  "2": {
+    "name": "spine_middle",
+    "parent": 1,
+    "ballet_importance": 2
+  },
+  "3": {
+    "name": "spine_upper",
+    "parent": 2,
+    "ballet_importance": 3
+  },
+  "4": {
+    "name": "neck",
+    "parent": 3,
+    "ballet_importance": 2
+  },
+  "5": {
+    "name": "head",
+    "parent": 4,
+    "ballet_importance": 2
+  },
+  "6": {
+    "name": "left_shoulder",
+    "parent": 3,
+    "ballet_importance": 3
+  },
+  "7": {
+    "name": "left_elbow",
+    "parent": 6,
+    "ballet_importance": 2
+  },
+  "8": {
+    "name": "left_wrist",
+    "parent": 7,
+    "ballet_importance": 3
+  },
+  "9": {
+    "name": "left_hand",
+    "parent": 8,
+    "ballet_importance": 1
+  },
+  "10": {
+    "name": "right_shoulder",
+    "parent": 3,
+    "ballet_importance": 3
+  },
+  "11": {
+    "name": "right_elbow",
+    "parent": 10,
+    "ballet_importance": 2
+  },
+  "12": {
+    "name": "right_wrist",
+    "parent": 11,
+    "ballet_importance": 3
+  },
+  "13": {
+    "name": "right_hand",
+    "parent": 12,
+    "ballet_importance": 1
+  },
+  "14": {
+    "name": "left_hip",
+    "parent": 0,
+    "ballet_importance": 3
+  },
+  "15": {
+    "name": "left_knee",
+    "parent": 14,
+    "ballet_importance": 3
+  },
+  "16": {
+    "name": "left_ankle",
+    "parent": 15,
+    "ballet_importance": 3
+  },
+  "17": {
+    "name": "left_toe",
+    "parent": 16,
+    "ballet_importance": 3
+  },
+  "18": {
+    "name": "right_hip",
+    "parent": 0,
+    "ballet_importance": 3
+  },
+  "19": {
+    "name": "right_knee",
+    "parent": 18,
+    "ballet_importance": 3
+  },
+  "20": {
+    "name": "right_ankle",
+    "parent": 19,
+    "ballet_importance": 3
+  },
+  "21": {
+    "name": "right_toe",
+    "parent": 20,
+    "ballet_importance": 3
+  },
+  "22": {
+    "name": "left_collar",
+    "parent": 3,
+    "ballet_importance": 1
+  },
+  "23": {
+    "name": "right_collar",
+    "parent": 3,
+    "ballet_importance": 1
+  },
+  "24": {
+    "name": "nose",
+    "parent": 5,
+    "ballet_importance": 1
+  }
+}

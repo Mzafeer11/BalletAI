@@ -1,0 +1,6 @@
+{
+  "temporal_frames": 90,
+  "num_joints": 25,
+  "coordinates": 3,
+  "source_fps": 30
+}

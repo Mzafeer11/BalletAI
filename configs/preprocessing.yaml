@@ -1,0 +1,78 @@
+# ============================================
+# Preprocessing Configuration
+# ============================================
+
+# Output settings
+output:
+  base_dir: "data/processed"
+  save_format: "npy"  # npy or npz
+  create_combined: true  # Merge all datasets into combined/
+
+# Temporal settings
+temporal:
+  target_frames: 90  # Fixed number of frames per sample
+  source_fps: 30  # Expected source FPS
+  interpolation: "linear"  # linear, cubic, or nearest
+
+# Joint configuration
+joints:
+  num_joints: 25  # 25-joint ballet skeleton
+  coordinates: 3  # x, y, z
+
+# Normalization settings
+normalization:
+  root_centering: true
+  root_joint: 0  # Pelvis
+  
+  scale_normalization: true
+  scale_reference: "leg_length"  # leg_length or torso_length
+  scale_joints:
+    hip: 0  # Pelvis
+    ankle_left: 16
+    ankle_right: 20
+  
+  orientation_normalization: true
+  orientation_joints:
+    hip: 0
+    spine: 3  # Spine upper
+    shoulder_left: 6
+    shoulder_right: 10
+
+# Dataset splits
+splits:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+  random_seed: 42
+
+# Dataset-specific settings
+datasets:
+  aist:
+    enabled: true
+    source_dir: "raw/AIST_plusplus"
+    file_pattern: "*.pkl"
+    joint_format: "smpl"  # AIST++ uses SMPL format
+    
+  finedance:
+    enabled: true
+    source_dir: "raw/FineDance/motion"
+    file_pattern: "*.npy"
+    joint_format: "smpl"
+    
+  imperial:
+    enabled: true
+    source_dir: "raw/ImperialDance"
+    file_pattern: "**/*.npy"
+    joint_format: "imperial"  # Imperial uses 21-joint format
+
+# Augmentation (applied during training, not preprocessing)
+augmentation:
+  enabled: false  # Enable in training config
+  mirror: true
+  rotation_range: 15  # degrees
+  speed_range: [0.8, 1.2]
+
+# Logging
+logging:
+  level: "INFO"
+  save_stats: true  # Save normalization statistics

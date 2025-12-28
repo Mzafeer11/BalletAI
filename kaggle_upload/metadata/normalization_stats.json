@@ -1,0 +1,14 @@
+{
+  "total_samples": 3050,
+  "shape": [
+    3050,
+    90,
+    25,
+    3
+  ],
+  "datasets": {
+    "aist": 50,
+    "finedance": 186,
+    "imperial": 2814
+  }
+}

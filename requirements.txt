@@ -1,0 +1,13 @@
+# Ballet Motion Analyzer - Requirements
+
+# Core
+torch>=2.0.0
+numpy>=1.24.0
+
+# Optional (for video processing)
+# mediapipe>=0.10.0  # Pose extraction from video
+# opencv-python>=4.8.0
+
+# Utilities
+tqdm>=4.65.0
+matplotlib>=3.7.0

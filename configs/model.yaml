@@ -1,0 +1,81 @@
+# ============================================
+# Model Configuration
+# ============================================
+
+# Model architecture
+model:
+  name: "BalletMotionAnalyzer"
+  
+  # CTR-GCN Backbone
+  backbone:
+    type: "ctrgcn"
+    num_joints: 25
+    in_channels: 3
+    out_channels: 256
+    num_layers: 10
+    dropout: 0.0
+    pretrained: null  # Path to pretrained weights
+  
+  # Temporal Transformer
+  transformer:
+    enabled: true
+    embed_dim: 256
+    num_heads: 8
+    num_layers: 4
+    ff_dim: 512
+    dropout: 0.1
+  
+  # Analysis Heads
+  heads:
+    quality:
+      enabled: true
+      hidden_dim: 128
+      output_dim: 3  # smoothness, balance, symmetry
+      dropout: 0.3
+    
+    deviation:
+      enabled: true
+      hidden_dim: 256
+      output_dim: 75  # 25 joints * 3 axes
+      dropout: 0.3
+    
+    pose:
+      enabled: true
+      hidden_dim: 128
+      num_poses: 20  # Number of ballet poses to classify
+      dropout: 0.2
+
+# Input configuration
+input:
+  frames: 90
+  joints: 25
+  channels: 3
+
+# Skeleton graph
+skeleton:
+  num_joints: 25
+  edges:
+    - [0, 1]   # Pelvis -> Spine Lower
+    - [1, 2]   # Spine Lower -> Spine Middle
+    - [2, 3]   # Spine Middle -> Spine Upper
+    - [3, 4]   # Spine Upper -> Neck
+    - [4, 5]   # Neck -> Head
+    - [5, 24]  # Head -> Nose
+    - [3, 22]  # Spine Upper -> L Collar
+    - [22, 6]  # L Collar -> L Shoulder
+    - [6, 7]   # L Shoulder -> L Elbow
+    - [7, 8]   # L Elbow -> L Wrist
+    - [8, 9]   # L Wrist -> L Hand
+    - [3, 23]  # Spine Upper -> R Collar
+    - [23, 10] # R Collar -> R Shoulder
+    - [10, 11] # R Shoulder -> R Elbow
+    - [11, 12] # R Elbow -> R Wrist
+    - [12, 13] # R Wrist -> R Hand
+    - [0, 14]  # Pelvis -> L Hip
+    - [14, 15] # L Hip -> L Knee
+    - [15, 16] # L Knee -> L Ankle
+    - [16, 17] # L Ankle -> L Toe
+    - [0, 18]  # Pelvis -> R Hip
+    - [18, 19] # R Hip -> R Knee
+    - [19, 20] # R Knee -> R Ankle
+    - [20, 21] # R Ankle -> R Toe
